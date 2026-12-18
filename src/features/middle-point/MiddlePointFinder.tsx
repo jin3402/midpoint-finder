@@ -1,3 +1,4 @@
+import { graniteEvent } from '@apps-in-toss/web-framework'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { loadKakaoMaps } from '../kakao/loadKakaoMaps'
 import { createMarkerImage, createTossPinImage, MID_MARKER_IMAGE, SOURCE_COLORS } from '../kakao/markers'
@@ -61,6 +62,19 @@ export default function MiddlePointFinder() {
       cancelled = true
     }
   }, [kakaoAppKey])
+
+  // 결과 화면에서는 토스 내비게이션 바의 뒤로가기로 입력 화면에 돌아가요.
+  // 앱 안에 따로 뒤로가기 버튼을 두면 내비게이션 바 버튼과 겹쳐 검수에서 반려돼요(2026-11 반려 사유).
+  // 입력 화면에서는 구독하지 않아서, 뒤로가기를 누르면 기본 동작대로 미니앱이 닫혀요.
+  useEffect(() => {
+    if (step !== 'result') return
+    try {
+      return graniteEvent.addEventListener('backEvent', { onEvent: () => setStep('input') })
+    } catch {
+      // 토스 앱 밖(일반 브라우저)에서는 이벤트를 구독할 수 없어요.
+      return
+    }
+  }, [step])
 
   const clearResult = useCallback(() => {
     // 진행 중인 추천 장소 검색이 나중에 끝나도 결과를 반영하지 않게 해요.
@@ -376,23 +390,6 @@ export default function MiddlePointFinder() {
 
       {step === 'result' ? (
         <>
-          <button
-            type="button"
-            onClick={() => setStep('input')}
-            style={{
-              alignSelf: 'flex-start',
-              border: 'none',
-              background: 'transparent',
-              padding: 0,
-              fontSize: 15,
-              fontWeight: 700,
-              color: '#1f2937',
-              cursor: 'pointer',
-            }}
-          >
-            ← 다시 검색하기
-          </button>
-
           <div style={{ marginTop: 6 }}>
             <div style={{ fontWeight: 600, textAlign: 'left', marginBottom: 8 }}>지도</div>
             <div
