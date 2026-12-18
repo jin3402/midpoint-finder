@@ -1,0 +1,147 @@
+<!doctype html>
+<!--
+  앱인토스 콘솔 미리보기(가로형 1504×741) 원본. 다시 만들 때:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --window-size=1504,741 --virtual-time-budget=5000 \
+    --screenshot=docs/brand/app-preview-1504x741.png docs/brand/console-preview-v2.html
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --ink: #111814;
+    --ink-2: #56605a;
+    --ink-3: #8b948e;
+    --green: #12a06b;
+    --green-deep: #0b7a51;
+    --green-soft: #e3f4ec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1504px; height: 741px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(700px 520px at 0% 0%, #ffffff 0%, transparent 70%),
+      #eef2ef;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .copy { position: absolute; left: 92px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; }
+  .pill {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 18px 10px 14px; border-radius: 999px; background: var(--green-soft);
+    color: var(--green-deep); font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+  }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; background: var(--green); display: block; }
+  h1 { margin-top: 30px; font-size: 76px; font-weight: 800; line-height: 1.14; letter-spacing: -3.4px; }
+  h1 em { font-style: normal; color: var(--green); }
+  .sub { margin-top: 26px; font-size: 25px; font-weight: 500; line-height: 1.55; color: var(--ink-2); letter-spacing: -0.6px; }
+  .steps { margin-top: 44px; display: flex; gap: 12px; }
+  .step {
+    display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+    background: #fff; border-radius: 14px; font-size: 19px; font-weight: 700; letter-spacing: -0.3px;
+    box-shadow: 0 1px 2px rgb(17 24 20 / 6%);
+  }
+  .step b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 800; }
+  .step .arrow { color: var(--ink-3); font-weight: 600; }
+
+  .frame {
+    position: absolute; right: 64px; top: 56px; width: 680px; height: 629px;
+    border-radius: 40px; overflow: hidden; background: #e6ece7;
+    box-shadow: 0 2px 6px rgb(17 24 20 / 6%), 0 30px 70px rgb(17 24 20 / 16%);
+  }
+  .frame svg { position: absolute; inset: 0; }
+
+  .sheet {
+    position: absolute; left: 28px; right: 28px; bottom: 28px;
+    background: rgb(255 255 255 / 96%); border-radius: 26px; padding: 22px 26px 10px;
+    box-shadow: 0 12px 30px rgb(17 24 20 / 14%);
+  }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; }
+  .sheet-title { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; }
+  .sheet-meta { font-size: 17px; font-weight: 600; color: var(--ink-3); }
+  .tabs { margin-top: 14px; display: flex; gap: 8px; }
+  .tab { padding: 7px 14px; border-radius: 999px; font-size: 16px; font-weight: 700; background: #f1f3f2; color: var(--ink-2); }
+  .tab.on { background: var(--ink); color: #fff; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid #edf0ee; }
+  .tabs + .row { margin-top: 12px; }
+  .thumb { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+  .row .name { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; }
+  .row .cat { font-size: 15px; font-weight: 600; color: var(--ink-3); margin-top: 1px; }
+  .row .dist { margin-left: auto; font-size: 17px; font-weight: 800; color: var(--green-deep); }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <span class="pill"><i></i>약속 장소, 이제 고민 끝</span>
+    <h1>모두에게 공평한<br /><em>중간 지점</em>을 찾아요</h1>
+    <p class="sub">출발지만 입력하면 가운데를 계산하고,<br />그 근처 맛집·카페·볼거리를 가까운 순으로.</p>
+    <div class="steps">
+      <span class="step"><b>1</b>출발지 입력</span>
+      <span class="step"><b>2</b>중간 지점</span>
+      <span class="step"><b>3</b>장소 고르기</span>
+    </div>
+  </section>
+
+  <div class="frame" aria-hidden="true">
+    <svg width="680" height="629" viewBox="0 0 680 629">
+      <!-- 블록 -->
+      <g fill="#f6f8f6">
+        <rect x="-20" y="-20" width="190" height="120" rx="14"/>
+        <rect x="196" y="-20" width="220" height="120" rx="14"/>
+        <rect x="442" y="-20" width="260" height="120" rx="14"/>
+        <rect x="-20" y="126" width="190" height="150" rx="14"/>
+        <rect x="442" y="126" width="120" height="150" rx="14"/>
+        <rect x="588" y="126" width="120" height="150" rx="14"/>
+        <rect x="-20" y="302" width="110" height="160" rx="14"/>
+        <rect x="116" y="302" width="300" height="160" rx="14"/>
+        <rect x="442" y="302" width="260" height="160" rx="14"/>
+        <rect x="-20" y="488" width="436" height="160" rx="14"/>
+        <rect x="442" y="488" width="260" height="160" rx="14"/>
+      </g>
+      <!-- 공원, 강 -->
+      <rect x="196" y="126" width="220" height="150" rx="14" fill="#d6ecdd"/>
+      <path d="M520 -20 C 560 90, 640 150, 720 170" stroke="#cfe3ef" stroke-width="34" fill="none" stroke-linecap="round"/>
+
+      <!-- 경로 -->
+      <g fill="none" stroke="#111814" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 12" opacity="0.75">
+        <path d="M86 70 Q 170 170, 300 214"/>
+        <path d="M612 88 Q 470 130, 312 210"/>
+        <path d="M66 330 Q 170 250, 296 222"/>
+      </g>
+
+      <!-- 중간 지점 펄스 -->
+      <circle cx="306" cy="216" r="92" fill="#12a06b" opacity="0.08"/>
+      <circle cx="306" cy="216" r="56" fill="#12a06b" opacity="0.14"/>
+      <!-- 핀 -->
+      <ellipse cx="306" cy="218" rx="20" ry="6" fill="rgb(0 0 0 / 18%)"/>
+      <path d="M306 216 C 286 190, 262 172, 262 146 a44 44 0 0 1 88 0 C 350 172, 326 190, 306 216 Z" fill="#12a06b"/>
+      <circle cx="306" cy="146" r="16" fill="#fff"/>
+
+      <!-- 출발지 -->
+      <g font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+        <circle cx="86" cy="70" r="27" fill="#fff"/><circle cx="86" cy="70" r="21" fill="#ff7a59"/><text x="86" y="77" fill="#fff">A</text>
+        <circle cx="612" cy="88" r="27" fill="#fff"/><circle cx="612" cy="88" r="21" fill="#4f7cf5"/><text x="612" y="95" fill="#fff">B</text>
+        <circle cx="66" cy="330" r="27" fill="#fff"/><circle cx="66" cy="330" r="21" fill="#f2b12e"/><text x="66" y="337" fill="#fff">C</text>
+      </g>
+    </svg>
+
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">중간 지점 근처</div>
+        <div class="sheet-meta">가까운 순</div>
+      </div>
+      <div class="tabs"><span class="tab on">맛집</span><span class="tab">카페</span><span class="tab">볼거리</span></div>
+      <div class="row">
+        <div class="thumb" style="background: linear-gradient(135deg, #f6c79a, #e48a5a)"></div>
+        <div><div class="name">골목 파스타집</div><div class="cat">양식</div></div>
+        <div class="dist">120m</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
