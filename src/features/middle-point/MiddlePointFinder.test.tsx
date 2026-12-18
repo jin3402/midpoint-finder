@@ -4,6 +4,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { KakaoMaps } from '../../types/kakao'
 import MiddlePointFinder from './MiddlePointFinder'
 
+/** 토스 내비게이션 바 뒤로가기를 흉내 내려고, 구독한 backEvent 핸들러를 잡아 둬요. */
+let backHandler: (() => void) | null = null
+vi.mock('@apps-in-toss/web-framework', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@apps-in-toss/web-framework')>()),
+  graniteEvent: {
+    addEventListener: (_event: string, { onEvent }: { onEvent: () => void }) => {
+      backHandler = onEvent
+      return () => {
+        backHandler = null
+      }
+    },
+  },
+}))
+
 const COORDS: Record<string, { x: string; y: string }> = {
   강남역: { x: '127.0276', y: '37.4979' },
   서울역: { x: '126.9707', y: '37.5547' },
@@ -107,7 +121,7 @@ async function renderResultStep(maps: KakaoMaps) {
   await act(async () => {
     fireEvent.click(screen.getByRole('button', { name: '중간지점 찾기' }))
   })
-  await screen.findByText('← 다시 검색하기')
+  await screen.findByText('지도')
   return view
 }
 
@@ -137,9 +151,26 @@ describe('MiddlePointFinder', () => {
     })
 
     expect(screen.queryByRole('alert')).toBeNull()
-    expect(await screen.findByText('← 다시 검색하기')).toBeTruthy()
+    expect(await screen.findByText('지도')).toBeTruthy()
     expect(await screen.findByText('대략적인 위치: 서울특별시 중구 명동')).toBeTruthy()
     expect(await screen.findByText('테스트 식당')).toBeTruthy()
+  }, 20_000)
+
+  it('결과 화면에는 자체 뒤로가기 버튼이 없고, 토스 뒤로가기로 입력 화면에 돌아간다', async () => {
+    await renderResultStep(fakeKakaoMaps())
+
+    // 내비게이션 바 뒤로가기와 겹치는 버튼은 검수 반려 사유라 두지 않아요.
+    expect(screen.queryByText(/다시 검색하기/)).toBeNull()
+    expect(backHandler).not.toBeNull()
+
+    await act(async () => {
+      backHandler!()
+    })
+
+    expect(screen.queryByText('지도')).toBeNull()
+    expect(screen.getByRole('button', { name: '중간지점 찾기' })).toBeTruthy()
+    // 입력 화면에서는 구독을 풀어서, 뒤로가기가 기본 동작(미니앱 닫기)을 해요.
+    expect(backHandler).toBeNull()
   }, 20_000)
 
   it('카테고리를 빠르게 바꿔도 늦게 끝난 이전 검색 결과가 덮어쓰지 않는다', async () => {
